@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAS MEJORES PETS DE ADOPT ME</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Quicksand:wght@500;700&family=Courier+Prime:wght@700&display=swap');
+
+        :root {
+            --azul-marino: #0a192f;
+            --azul-electrico: #0077ff;
+            --azul-cian: #00f2ff;
+            --azul-soft: #e1f5fe;
+            --borde-negro: #121212;
+            --sombra-azul: rgba(0, 242, 255, 0.4);
+        }
+
+        body {
+            background-color: #001220;
+            background-image: url('fondo.png');
+            background-size: cover;
+            background-attachment: fixed;
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* CONTENEDOR TIPO VENTANA DE SISTEMA */
+        .window-container {
+            width: 1000px;
+            background: var(--azul-soft);
+            border: 4px solid var(--borde-negro);
+            border-radius: 12px;
+            box-shadow: 15px 15px 0px var(--azul-marino);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* BARRA SUPERIOR DE LA VENTANA */
+        .window-header {
+            background: var(--azul-marino);
+            color: var(--azul-cian);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid var(--borde-negro);
+        }
+
+        .window-controls span {
+            display: inline-block;
+            width: 15px;
+            height: 15px;
+            border: 2px solid var(--azul-cian);
+            margin-left: 5px;
+            border-radius: 3px;
+        }
+
+        /* LAYOUT DE DOS COLUMNAS */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        /* BANNER DINÁMICO */
+        .hero-banner {
+            grid-column: 1 / -1;
+            height: 200px;
+            border: 4px solid var(--borde-negro);
+            border-radius: 10px;
+            position: relative;
+            background-image: url('banner.png');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .title-overlay {
+            position: absolute;
+            bottom: -20px;
+            right: 20px;
+            background: var(--azul-cian);
+            border: 3px solid var(--borde-negro);
+            padding: 10px 30px;
+            transform: skew(-10deg);
+        }
+
+        .title-overlay h1 {
+            margin: 0;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 32px;
+            color: var(--azul-marino);
+            text-transform: uppercase;
+        }
+
+        /* BLOQUES DE INFORMACIÓN */
+        .info-block {
+            background: white;
+            border: 3px solid var(--borde-negro);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            background: var(--azul-electrico);
+            color: white;
+            padding: 5px 15px;
+            font-weight: bold;
+            border-radius: 4px;
+            font-size: 12px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        /* AVATAR Y BIO LATERAL */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .profile-card {
+            background: var(--azul-cian);
+            border: 4px solid var(--borde-negro);
+            padding: 15px;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        .profile-card img {
+            width: 120px;
+            height: 120px;
+            border: 4px solid var(--borde-negro);
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+
+        /* TABLA DE PETS (FULL WIDTH ABAJO) */
+        .table-section {
+            grid-column: 1 / -1;
+            background: white;
+            border: 4px solid var(--borde-negro);
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .custom-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .custom-table th {
+            background: var(--azul-marino);
+            color: var(--azul-cian);
+            padding: 15px;
+            text-align: left;
+            border: 2px solid var(--borde-negro);
+        }
+
+        .custom-table td {
+            padding: 15px;
+            border: 2px solid var(--borde-negro);
+            line-height: 1.6;
+        }
+
+        .custom-table tr:nth-child(even) {
+            background: var(--azul-soft);
+        }
+
+        .pet-rank {
+            font-weight: bold;
+            color: var(--azul-electrico);
+            font-size: 18px;
+        }
+
+        /* VIDEO AJUSTADO */
+        .video-box {
+            border: 4px solid var(--borde-negro);
+            border-radius: 10px;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+            background: #000;
+        }
+
+        .adopt-fact {
+            font-size: 13px;
+            color: #444;
+            border-left: 4px solid var(--azul-cian);
+            padding-left: 10px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="window-container">
+    <div class="window-header">
+        <span>C:\SYSTEM\ADOPT_ME_DATABASE.EXE</span>
+        <div class="window-controls">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+
+    <div class="main-layout">
+        <div class="hero-banner">
+            <div class="title-overlay">
+                <h1>LAS MEJORES PETS DE ADOPT ME</h1>
+            </div>
+        </div>
+
+        <div class="content-main">
+            <div class="info-block">
+                <span class="tag">ANÁLISIS GENERAL</span>
+                <p>Adopt Me! no es solo un simulador de crianza, es un mercado de valores en tiempo real. Desde su lanzamiento, la economía se ha basado en la escasez: mascotas que solo estuvieron disponibles por tiempo limitado (como los huevos de Navidad o de Halloween de años pasados) hoy valen fortunas. El sistema de **Neon** y **Mega Neon** añade una capa de dificultad, requiriendo 4 o 16 mascotas iguales respectivamente para crear una versión con efectos visuales únicos. Dominar Adopt Me requiere entender la **Demanda vs. Rareza**.</p>
+                <div class="adopt-fact">
+                    <strong>Dato Técnico:</strong> La demanda es el factor que más influye. Un <em>Cow</em> (vaca) puede valer más que un legendario simplemente porque la comunidad la considera "tierna", alterando las reglas lógicas de rareza.
+                </div>
+            </div>
+
+            <div class="info-block">
+                <span class="tag">MECÁNICAS DE INTERCAMBIO</span>
+                <p>Para conseguir las mejores pets, Marcos recomienda aprender el valor de las "Pociones". Una pet *Fly Ride* (FR) siempre será la base de cualquier trato serio. Sin embargo, en el nivel más alto del juego, existen las pets "No Pot" (sin pociones), que curiosamente son más valiosas entre coleccionistas porque son más raras de encontrar en su estado original.</p>
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <div class="profile-card">
+                <img src="img1.png" alt="Marcos">
+                <div style="font-weight: bold; font-size: 18px;">Log: Marcos_Tradeador</div>
+                <p style="font-size: 12px;">"BUSCAR LAS MEJORES PETS"</p>
+            </div>
+
+            <div class="video-box">
+                <iframe width="100%" height="100%" src="https://www.youtube.com/embed/9_Ol2CD7Axw" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <div class="table-section">
+            <span class="tag" style="background: var(--azul-marino);">RANKING OFICIAL DE VALORES - MARCOS</span>
+            <table class="custom-table">
+                <thead>
+                    <tr>
+                        <th>Rango</th>
+                        <th>Mascota / Pet</th>
+                        <th>Análisis de Valor y Estabilidad</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="pet-rank">#01</td>
+                        <td><strong>Shadow Dragon</strong></td>
+                        <td>El rey absoluto de la estabilidad. Aunque el Bat Dragon tiene más demanda "tierna", el Shadow mantiene el prestigio técnico de ser la pet más cara del juego. Es la moneda de cambio para los trades de alto nivel.</td>
+                    </tr>
+                    <tr>
+                        <td class="pet-rank">#02</td>
+                        <td><strong>Bat Dragon</strong></td>
+                        <td>Su valor ha subido exponencialmente en el último año debido a su diseño. Muchos lo prefieren sobre el Shadow, lo que lo hace la pet con mejor rotación en el mercado actual.</td>
+                    </tr>
+                    <tr>
+                        <td class="pet-rank">#03</td>
+                        <td><strong>Giraffe</strong></td>
+                        <td>Fue la primera legendaria del "Gumball Machine" (Safari Egg). Su valor es histórico y se mantiene estable, aunque su demanda es un poco más baja que la de los dragones, sigue siendo una pieza de colección vital.</td>
+                    </tr>
+                    <tr>
+                        <td class="pet-rank">#04</td>
+                        <td><strong>Frost Dragon</strong></td>
+                        <td>Considerada la "unidad de medida" en Adopt Me. Cuando alguien pregunta "¿cuánto vale esto?", la respuesta suele darse en cuántos Frost Dragons equivale. Es la pet más líquida del juego.</td>
+                    </tr>
+                    <tr>
+                        <td class="pet-rank">#05</td>
+                        <td><strong>Owl (Búho)</strong></td>
+                        <td>El ejemplo perfecto de manipulación de mercado positiva. A pesar de ser del Farm Egg como el Cuervo, el Búho vale casi el doble solo por su diseño "bola", demostrando que la estética domina la economía.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="footer">
+        © 2026 MARQUITOS TRADEA 
+    </div>
+</div>
+
+</body>
+</html>
